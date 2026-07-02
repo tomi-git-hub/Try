@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Muhammad Bilal Brohi | Front-End Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+:root{
+  --blue:#1d4ed8;
+  --blue-light:#3b82f6;
+  --blue-dark:#1e3a8a;
+  --sky:#e0f2fe;
+  --bg:#f8fafc;
+  --white:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --card:#ffffff;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:#f1f5f9;}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:10px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 7%;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 20px rgba(0,0,0,0.06);
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:800;
+  color:var(--blue-dark);
+  letter-spacing:-0.5px;
+}
+.logo span{color:var(--blue-light);}
+.nav-links{display:flex;gap:2.2rem;list-style:none;}
+.nav-links a{
+  text-decoration:none;color:var(--muted);
+  font-size:0.875rem;font-weight:500;
+  transition:color 0.2s;letter-spacing:0.02em;
+}
+.nav-links a:hover{color:var(--blue);}
+.nav-cta{
+  background:var(--blue);color:#fff;
+  padding:0.55rem 1.3rem;border-radius:8px;
+  text-decoration:none;font-size:0.85rem;font-weight:600;
+  transition:background 0.2s,transform 0.2s;
+}
+.nav-cta:hover{background:var(--blue-dark);transform:translateY(-1px);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:4rem;
+  padding:8rem 7% 5rem;
+  background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 40%,#f8fafc 100%);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,0.12),transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:#fff;border:1px solid #bfdbfe;
+  border-radius:100px;padding:0.4rem 1rem;
+  font-size:0.78rem;color:var(--blue);font-weight:600;
+  margin-bottom:1.5rem;
+  box-shadow:0 2px 10px rgba(59,130,246,0.1);
+}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:blink 1.5s infinite;}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,5vw,4rem);
+  line-height:1.1;color:var(--text);
+  margin-bottom:0.5rem;
+}
+.hero h1 em{font-style:normal;color:var(--blue);}
+.hero-role{
+  font-size:1.1rem;font-weight:600;color:var(--blue-light);
+  margin-bottom:1.2rem;letter-spacing:0.05em;
+}
+.hero p{
+  font-size:1rem;color:var(--muted);line-height:1.85;
+  max-width:480px;margin-bottom:2.2rem;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-main{
+  background:var(--blue);color:#fff;
+  padding:0.8rem 1.8rem;border-radius:10px;
+  text-decoration:none;font-weight:600;font-size:0.9rem;
+  transition:all 0.2s;
+  box-shadow:0 4px 14px rgba(29,78,216,0.35);
+}
+.btn-main:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 6px 20px rgba(29,78,216,0.4);}
+.btn-ghost{
+  border:2px solid var(--blue);color:var(--blue);
+  padding:0.8rem 1.8rem;border-radius:10px;
+  text-decoration:none;font-weight:600;font-size:0.9rem;
+  transition:all 0.2s;background:#fff;
+}
+.btn-ghost:hover{background:var(--blue);color:#fff;}
+
+/* HERO RIGHT - visual card */
+.hero-visual{
+  display:flex;flex-direction:column;gap:1rem;
+  align-items:center;
+}
+.profile-card{
+  background:#fff;border-radius:24px;
+  padding:2.5rem 2rem;text-align:center;
+  box-shadow:0 10px 50px rgba(0,0,0,0.1);
+  border:1px solid #e0f2fe;width:100%;max-width:320px;
+}
+.profile-emoji{
+  font-size:5rem;margin-bottom:1rem;
+  display:block;
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);
+  width:110px;height:110px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1rem;
+  border:3px solid #bfdbfe;
+}
+.profile-card h3{font-size:1.1rem;font-weight:700;margin-bottom:0.2rem;}
+.profile-card p{font-size:0.82rem;color:var(--muted);}
+.profile-socials{display:flex;gap:0.8rem;justify-content:center;margin-top:1.2rem;}
+.p-social{
+  width:36px;height:36px;border-radius:8px;
+  background:#eff6ff;border:1px solid #bfdbfe;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--blue);text-decoration:none;font-size:0.9rem;
+  transition:all 0.2s;
+}
+.p-social:hover{background:var(--blue);color:#fff;}
+.mini-skills{display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin-top:1rem;}
+.mini-tag{
+  background:#eff6ff;color:var(--blue);
+  padding:0.3rem 0.8rem;border-radius:100px;
+  font-size:0.72rem;font-weight:600;
+  border:1px solid #bfdbfe;
+}
+
+/* ── SECTION COMMON ── */
+section{padding:6rem 7%;}
+.sec-tag{
+  font-size:0.72rem;font-weight:700;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--blue-light);
+  display:block;margin-bottom:0.6rem;
+}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3.5vw,2.8rem);
+  color:var(--text);margin-bottom:0.8rem;
+}
+.sec-line{
+  width:50px;height:4px;background:var(--blue);
+  border-radius:10px;margin-bottom:3rem;
+}
+
+/* ── ABOUT ── */
+#about{background:#fff;}
+.about-grid{
+  display:grid;grid-template-columns:1.2fr 1fr;
+  gap:5rem;align-items:start;
+}
+/* LEFT: bio + info rows + buttons */
+.about-left h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;margin-bottom:0.3rem;color:var(--text);
+}
+.about-left h3 span{color:var(--blue);}
+.about-left .about-bio{color:var(--muted);line-height:1.85;font-size:0.93rem;margin-bottom:1.8rem;margin-top:0.8rem;}
+.info-rows{display:flex;flex-direction:column;gap:0;}
+.info-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  padding:0.75rem 0;
+  border-bottom:1px solid var(--border);
+}
+.info-row:last-child{border-bottom:none;}
+.info-cell{display:flex;flex-direction:column;gap:0.1rem;}
+.info-cell .i-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;}
+.info-cell .i-val{font-size:0.9rem;color:var(--text);font-weight:600;}
+.about-btns{display:flex;gap:1rem;margin-top:1.8rem;flex-wrap:wrap;}
+.btn-cv{
+  background:var(--blue);color:#fff;
+  padding:0.75rem 1.6rem;border-radius:50px;
+  text-decoration:none;font-weight:700;font-size:0.88rem;
+  transition:all 0.2s;box-shadow:0 4px 14px rgba(29,78,216,0.3);
+  display:flex;align-items:center;gap:0.5rem;
+}
+.btn-cv:hover{background:var(--blue-dark);transform:translateY(-2px);}
+.btn-hire{
+  border:2px solid var(--blue);color:var(--blue);
+  padding:0.75rem 1.6rem;border-radius:50px;
+  text-decoration:none;font-weight:700;font-size:0.88rem;
+  transition:all 0.2s;background:#fff;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.btn-hire:hover{background:var(--blue);color:#fff;}
+
+/* RIGHT: skill bars */
+.about-right{display:flex;flex-direction:column;gap:1.4rem;}
+.ab-skill{}
+.ab-skill-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;}
+.ab-skill-name{font-weight:700;font-size:0.92rem;color:var(--text);}
+.ab-skill-pct{font-weight:700;font-size:0.85rem;color:var(--blue);}
+.ab-bar{height:7px;background:#e2e8f0;border-radius:100px;overflow:hidden;}
+.ab-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--blue-dark),var(--blue-light));width:0;transition:width 1.3s cubic-bezier(0.4,0,0.2,1);}
+
+/* ── SERVICES ── */
+#services{background:var(--bg);}
+#services .sec-title{text-align:center;}
+#services .sec-title span{color:var(--blue);}
+#services .sec-tag{display:block;text-align:center;}
+#services .sec-line{margin:0 auto 3rem;}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.8rem;
+}
+.srv-card{
+  background:#e8f8f5;
+  border:2px solid transparent;
+  border-radius:16px;
+  padding:2.5rem 1.8rem;
+  text-align:center;
+  transition:all 0.3s;
+  cursor:default;
+}
+.srv-card:hover,.srv-card.active{
+  background:#fff;
+  border-color:#0d9488;
+  box-shadow:0 8px 30px rgba(13,148,136,0.15);
+  transform:translateY(-4px);
+}
+.srv-icon{
+  font-size:2.4rem;
+  margin-bottom:1.2rem;
+  color:#0d9488;
+  display:block;
+}
+.srv-card h3{
+  font-size:1.15rem;font-weight:700;
+  margin-bottom:0.8rem;color:var(--text);
+}
+.srv-card p{
+  font-size:0.87rem;color:var(--muted);
+  line-height:1.75;margin-bottom:1.5rem;
+}
+.srv-btn{
+  display:inline-block;
+  background:#0d9488;color:#fff;
+  padding:0.6rem 1.8rem;border-radius:8px;
+  font-size:0.85rem;font-weight:600;
+  text-decoration:none;
+  transition:background 0.2s,transform 0.2s;
+  border:none;cursor:pointer;
+  font-family:'Inter',sans-serif;
+}
+.srv-btn:hover{background:#0f766e;transform:translateY(-1px);}
+
+/* ── SKILLS ── */
+#skills{background:#fff;}
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.sk-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:14px;padding:1.3rem 1.5rem;
+  transition:box-shadow 0.2s;
+}
+.sk-card:hover{box-shadow:0 4px 20px rgba(29,78,216,0.1);}
+.sk-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;}
+.sk-name{font-weight:700;font-size:0.95rem;color:var(--text);}
+.sk-pct{font-size:0.82rem;font-weight:700;color:var(--blue);}
+.sk-bar{height:8px;background:#e2e8f0;border-radius:100px;overflow:hidden;}
+.sk-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--blue),var(--blue-light));width:0;transition:width 1.3s cubic-bezier(0.4,0,0.2,1);}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg);}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.8rem;}
+.proj-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:18px;overflow:hidden;
+  transition:all 0.25s;
+}
+.proj-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,0.1);}
+.proj-header{
+  background:linear-gradient(135deg,#1d4ed8,#3b82f6);
+  padding:2rem;display:flex;align-items:center;gap:1rem;
+}
+.proj-header .p-icon{font-size:2.2rem;}
+.proj-header h3{color:#fff;font-size:1.1rem;font-weight:700;}
+.proj-header p{color:rgba(255,255,255,0.75);font-size:0.78rem;}
+.proj-body{padding:1.5rem;}
+.proj-body p{font-size:0.88rem;color:var(--muted);line-height:1.7;margin-bottom:1rem;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.p-tag{
+  background:#eff6ff;color:var(--blue);
+  padding:0.2rem 0.7rem;border-radius:100px;
+  font-size:0.73rem;font-weight:600;
+  border:1px solid #bfdbfe;
+}
+
+/* ── JOURNEY ── */
+#journey{background:#fff;}
+.journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+.j-col h3{
+  font-size:1.1rem;font-weight:700;
+  margin-bottom:1.8rem;color:var(--text);
+  display:flex;align-items:center;gap:0.6rem;
+}
+.j-col h3 i{color:var(--blue);}
+.j-timeline{position:relative;padding-left:1.5rem;}
+.j-timeline::before{
+  content:'';position:absolute;left:4px;top:8px;bottom:0;
+  width:2px;background:linear-gradient(180deg,var(--blue),#bfdbfe);
+}
+.j-item{position:relative;padding-left:1.5rem;margin-bottom:2rem;}
+.j-item::before{
+  content:'';position:absolute;left:-1.55rem;top:6px;
+  width:12px;height:12px;border-radius:50%;
+  background:var(--blue);border:2px solid #fff;
+  box-shadow:0 0 0 3px #bfdbfe;
+}
+.j-item h4{font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:0.2rem;}
+.j-item .j-sub{font-size:0.82rem;color:var(--blue-light);font-weight:600;margin-bottom:0.25rem;}
+.j-item .j-date{font-size:0.75rem;color:var(--muted);display:flex;align-items:center;gap:0.4rem;}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start;}
+.contact-left h3{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:0.8rem;}
+.contact-left p{color:var(--muted);line-height:1.8;font-size:0.92rem;margin-bottom:1.8rem;}
+.c-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:0.9rem 1rem;background:#fff;
+  border:1px solid var(--border);border-radius:12px;
+  margin-bottom:0.8rem;text-decoration:none;color:var(--text);
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.c-item:hover{border-color:var(--blue);box-shadow:0 4px 15px rgba(29,78,216,0.1);}
+.c-item i{color:var(--blue);width:18px;text-align:center;}
+.c-item span{font-size:0.88rem;font-weight:500;}
+.c-socials{display:flex;gap:0.8rem;margin-top:1.2rem;}
+.c-social{
+  width:42px;height:42px;border-radius:10px;
+  background:#fff;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;font-size:1rem;
+  transition:all 0.2s;
+}
+.c-social:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.contact-form{display:flex;flex-direction:column;gap:1rem;}
+.f-group{display:flex;flex-direction:column;gap:0.35rem;}
+.f-group label{font-size:0.8rem;font-weight:600;color:var(--text);}
+.f-group input,.f-group textarea{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;padding:0.8rem 1rem;
+  font-family:'Inter',sans-serif;font-size:0.9rem;
+  color:var(--text);outline:none;resize:vertical;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.f-group input:focus,.f-group textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(59,130,246,0.1);
+}
+.btn-send{
+  background:var(--blue);color:#fff;
+  padding:0.9rem;border-radius:10px;border:none;
+  font-family:'Inter',sans-serif;font-weight:700;font-size:0.92rem;
+  cursor:pointer;transition:all 0.2s;
+  box-shadow:0 4px 14px rgba(29,78,216,0.3);
+}
+.btn-send:hover{background:var(--blue-dark);transform:translateY(-1px);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--blue-dark);color:rgba(255,255,255,0.7);
+  text-align:center;padding:2rem 7%;font-size:0.85rem;
+}
+footer span{color:#93c5fd;}
+
+/* ── ANIMATIONS ── */
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:7rem;text-align:center;}
+  .hero p{margin:0 auto 2rem;}
+  .hero-btns{justify-content:center;}
+  .hero-visual{display:none;}
+  .about-grid{grid-template-columns:1fr;gap:3rem;}
+  .about-btns{flex-direction:column;}
+  .btn-cv,.btn-hire{justify-content:center;}
+  .journey-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .contact-wrap{grid-template-columns:1fr;gap:2.5rem;}
+  .skills-layout{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  nav{padding:1rem 4%;}
+  section{padding:4rem 4%;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Bilal<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-badge"><span class="dot"></span> Available for Freelance</div>
+    <h1>Hi, I'm <em>Muhammad<br/>Bilal Brohi</em></h1>
+    <div class="hero-role">Front-End Web Developer</div>
+    <p>A passionate developer from Pakistan who builds clean, responsive, and professional websites. I turn your ideas into fast, functional digital experiences.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-main">View My Work</a>
+      <a href="#contact" class="btn-ghost">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="profile-card">
+      <div class="profile-emoji">👨‍💻</div>
+      <h3>Muhammad Bilal Brohi</h3>
+      <p>Front-End Developer · Pakistan</p>
+      <div class="mini-skills">
+        <span class="mini-tag">HTML</span>
+        <span class="mini-tag">CSS</span>
+        <span class="mini-tag">JS</span>
+        <span class="mini-tag">Bootstrap</span>
+        <span class="mini-tag">WordPress</span>
+      </div>
+      <div class="profile-socials">
+        <a href="https://www.linkedin.com/in/muhammad-bilal-aa584039a" target="_blank" class="p-social"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.instagram.com/m_bilal_brohi_" target="_blank" class="p-social"><i class="fab fa-instagram"></i></a>
+        <a href="mailto:bilalbrohi462@gmail.com" class="p-social"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <span class="sec-tag">Get To Know Me</span>
+    <h2 class="sec-title">About Me</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="about-grid">
+
+    <!-- LEFT: Info -->
+    <div class="about-left reveal">
+      <h3>I'm Muhammad Bilal Brohi and <span>Web Developer</span></h3>
+      <p class="about-bio">I'm a passionate Front-End Web Developer from Pakistan with a strong foundation in modern web technologies. I completed my training at Master G Multimedia and Saylani SMIT, where I built real-world projects and sharpened my skills. I love turning ideas into clean, fast, and beautiful websites.</p>
+
+      <div class="info-rows">
+        <div class="info-row">
+          <div class="info-cell"><span class="i-label">Name</span><span class="i-val">Muhammad Bilal Brohi</span></div>
+          <div class="info-cell"><span class="i-label">Role</span><span class="i-val">Front-End Developer</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-cell"><span class="i-label">Email</span><span class="i-val">bilalbrohi462@gmail.com</span></div>
+          <div class="info-cell"><span class="i-label">Phone</span><span class="i-val">Available on Request</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-cell"><span class="i-label">Training</span><span class="i-val">Master G & SMIT Karachi</span></div>
+          <div class="info-cell"><span class="i-label">City</span><span class="i-val">Hyderabad, Pakistan</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-cell"><span class="i-label">Course</span><span class="i-val">Web Development</span></div>
+          <div class="info-cell"><span class="i-label">Freelance</span><span class="i-val">Available ✅</span></div>
+        </div>
+      </div>
+
+      <div class="about-btns">
+        <a href="#" class="btn-cv"><i class="fas fa-download"></i> Download CV</a>
+        <a href="#contact" class="btn-hire"><i class="fas fa-handshake"></i> Hire Me</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Skill Bars -->
+    <div class="about-right reveal">
+      <div class="ab-skill">
+        <div class="ab-skill-top"><span class="ab-skill-name">HTML</span><span class="ab-skill-pct">85%</span></div>
+        <div class="ab-bar"><div class="ab-fill" data-width="85"></div></div>
+      </div>
+      <div class="ab-skill">
+        <div class="ab-skill-top"><span class="ab-skill-name">CSS</span><span class="ab-skill-pct">80%</span></div>
+        <div class="ab-bar"><div class="ab-fill" data-width="80"></div></div>
+      </div>
+      <div class="ab-skill">
+        <div class="ab-skill-top"><span class="ab-skill-name">JavaScript</span><span class="ab-skill-pct">70%</span></div>
+        <div class="ab-bar"><div class="ab-fill" data-width="70"></div></div>
+      </div>
+      <div class="ab-skill">
+        <div class="ab-skill-top"><span class="ab-skill-name">Bootstrap</span><span class="ab-skill-pct">80%</span></div>
+        <div class="ab-bar"><div class="ab-fill" data-width="80"></div></div>
+      </div>
+      <div class="ab-skill">
+        <div class="ab-skill-top"><span class="ab-skill-name">PHP</span><span class="ab-skill-pct">70%</span></div>
+        <div class="ab-bar"><div class="ab-fill" data-width="70"></div></div>
+      </div>
+      <div class="ab-skill">
+        <div class="ab-skill-top"><span class="ab-skill-name">WordPress</span><span class="ab-skill-pct">80%</span></div>
+        <div class="ab-bar"><div class="ab-fill" data-width="80"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <span class="sec-tag">What I Do</span>
+    <h2 class="sec-title">My <span>Services</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="services-grid">
+
+    <div class="srv-card reveal">
+      <i class="fas fa-code srv-icon"></i>
+      <h3>Web Development</h3>
+      <p>Building fast, clean, and fully functional websites using modern front-end technologies and best coding practices.</p>
+      <a href="#contact" class="srv-btn">Read More</a>
+    </div>
+
+    <div class="srv-card reveal">
+      <i class="fas fa-paint-brush srv-icon"></i>
+      <h3>Web Design</h3>
+      <p>Creating stunning, modern, and user-friendly designs that make a strong first impression and keep visitors engaged.</p>
+      <a href="#contact" class="srv-btn">Read More</a>
+    </div>
+
+    <div class="srv-card reveal">
+      <i class="fab fa-wordpress srv-icon"></i>
+      <h3>WordPress Sites</h3>
+      <p>Developing powerful, easy-to-manage WordPress websites with custom themes, plugins, and full CMS integration.</p>
+      <a href="#contact" class="srv-btn">Read More</a>
+    </div>
+
+    <div class="srv-card reveal">
+      <i class="fas fa-tachometer-alt srv-icon"></i>
+      <h3>Performance & SEO</h3>
+      <p>Optimizing your website for speed, performance, and search engine visibility to help your business grow online.</p>
+      <a href="#contact" class="srv-btn">Read More</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <span class="sec-tag">My Expertise</span>
+    <h2 class="sec-title">Technical Skills</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="skills-layout reveal">
+    <div class="sk-card">
+      <div class="sk-top"><span class="sk-name">HTML</span><span class="sk-pct">85%</span></div>
+      <div class="sk-bar"><div class="sk-fill" data-width="85"></div></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-top"><span class="sk-name">CSS</span><span class="sk-pct">80%</span></div>
+      <div class="sk-bar"><div class="sk-fill" data-width="80"></div></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-top"><span class="sk-name">JavaScript</span><span class="sk-pct">70%</span></div>
+      <div class="sk-bar"><div class="sk-fill" data-width="70"></div></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-top"><span class="sk-name">Bootstrap</span><span class="sk-pct">80%</span></div>
+      <div class="sk-bar"><div class="sk-fill" data-width="80"></div></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-top"><span class="sk-name">PHP</span><span class="sk-pct">70%</span></div>
+      <div class="sk-bar"><div class="sk-fill" data-width="70"></div></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-top"><span class="sk-name">WordPress</span><span class="sk-pct">80%</span></div>
+      <div class="sk-bar"><div class="sk-fill" data-width="80"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <span class="sec-tag">My Work</span>
+    <h2 class="sec-title">Featured Projects</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <span class="p-icon">🛒</span>
+        <div><h3>ShopEase</h3><p>E-Commerce Store</p></div>
+      </div>
+      <div class="proj-body">
+        <p>A fully responsive online shopping platform with product listings, dynamic cart system, and smooth checkout flow built with modern front-end technologies.</p>
+        <div class="proj-tags">
+          <span class="p-tag">HTML</span><span class="p-tag">CSS</span>
+          <span class="p-tag">JavaScript</span><span class="p-tag">Bootstrap</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <span class="p-icon">📋</span>
+        <div><h3>TaskFlow</h3><p>Project Manager App</p></div>
+      </div>
+      <div class="proj-body">
+        <p>A drag-and-drop task management app with real-time status tracking, priority labels, and local storage persistence for personal productivity.</p>
+        <div class="proj-tags">
+          <span class="p-tag">JavaScript</span><span class="p-tag">CSS Grid</span>
+          <span class="p-tag">LocalStorage</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <span class="p-icon">🌐</span>
+        <div><h3>AgencyPro</h3><p>Business Website</p></div>
+      </div>
+      <div class="proj-body">
+        <p>A modern multi-page agency website with animated sections, a PHP contact form, and WordPress CMS backend for easy content management.</p>
+        <div class="proj-tags">
+          <span class="p-tag">WordPress</span><span class="p-tag">PHP</span>
+          <span class="p-tag">Bootstrap</span><span class="p-tag">CSS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="reveal">
+    <span class="sec-tag">My Qualification</span>
+    <h2 class="sec-title">My Journey</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="journey-grid">
+    <div class="j-col reveal">
+      <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+      <div class="j-timeline">
+        <div class="j-item">
+          <h4>Master G Multimedia</h4>
+          <div class="j-sub">Web Development</div>
+          <div class="j-date"><i class="fas fa-calendar-alt"></i> 2024 – 2026</div>
+        </div>
+        <div class="j-item">
+          <h4>Saylani Mass IT Training (SMIT)</h4>
+          <div class="j-sub">Web & Mobile App Development</div>
+          <div class="j-date"><i class="fas fa-calendar-alt"></i> 2023 – 2024 · Karachi</div>
+        </div>
+        <div class="j-item">
+          <h4>NAVTTC — DigiSkills Program</h4>
+          <div class="j-sub">Freelancing & Web Development</div>
+          <div class="j-date"><i class="fas fa-calendar-alt"></i> 2022 – 2023 · Hyderabad</div>
+        </div>
+      </div>
+    </div>
+    <div class="j-col reveal">
+      <h3><i class="fas fa-briefcase"></i> Experience</h3>
+      <div class="j-timeline">
+        <div class="j-item">
+          <h4>Master G Multimedia</h4>
+          <div class="j-sub">Web Development Intern</div>
+          <div class="j-date"><i class="fas fa-calendar-alt"></i> 2025 – 2026</div>
+        </div>
+        <div class="j-item">
+          <h4>Freelance Projects</h4>
+          <div class="j-sub">Front-End Developer</div>
+          <div class="j-date"><i class="fas fa-calendar-alt"></i> 2024 – Present</div>
+        </div>
+        <div class="j-item">
+          <h4>Personal & Academic Projects</h4>
+          <div class="j-sub">UI Developer — Business & Portfolio Sites</div>
+          <div class="j-date"><i class="fas fa-calendar-alt"></i> 2023 – 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <span class="sec-tag">Let's Talk</span>
+    <h2 class="sec-title">Contact Me</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-left reveal">
+      <h3>Got a Project in Mind?</h3>
+      <p>I'm always open to new opportunities, collaborations, and exciting projects. Feel free to reach out — I'll get back to you as soon as possible!</p>
+      <a href="mailto:bilalbrohi462@gmail.com" class="c-item">
+        <i class="fas fa-envelope"></i><span>bilalbrohi462@gmail.com</span>
+      </a>
+      <a href="https://www.linkedin.com/in/muhammad-bilal-aa584039a" target="_blank" class="c-item">
+        <i class="fab fa-linkedin-in"></i><span>LinkedIn Profile</span>
+      </a>
+      <div class="c-socials">
+        <a href="https://www.linkedin.com/in/muhammad-bilal-aa584039a" target="_blank" class="c-social"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.instagram.com/m_bilal_brohi_" target="_blank" class="c-social"><i class="fab fa-instagram"></i></a>
+        <a href="mailto:bilalbrohi462@gmail.com" class="c-social"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <form class="contact-form reveal" action="https://formspree.io/f/mlgyoope" method="POST" onsubmit="sendMsg(event)">
+      <div class="f-group">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Your name" required/>
+      </div>
+      <div class="f-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="your@email.com" required/>
+      </div>
+      <div class="f-group">
+        <label>Your Message</label>
+        <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+      </div>
+      <button type="submit" class="btn-send">Send Message &nbsp;→</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Muhammad Bilal Brohi</span> · Front-End Web Developer · Made with ❤️ in Pakistan</p>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Skill bars (skills section + about section)
+  const skillObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.sk-fill, .ab-fill').forEach(b => b.style.width = b.dataset.width + '%');
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skills-layout, .about-right').forEach(el => skillObs.observe(el));
+
+  // Form - Formspree submission
+  async function sendMsg(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('.btn-send');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    const data = {
+      name: form.querySelector('input[type="text"]').value,
+      email: form.querySelector('input[type="email"]').value,
+      message: form.querySelector('textarea').value
+    };
+
+    try {
+      const res = await fetch('https://formspree.io/f/mlgyoope', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      if (res.ok && !result.errors) {
+        btn.textContent = '✅ Message Sent!';
+        btn.style.background = '#16a34a';
+        form.reset();
+        setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; btn.disabled = false; }, 4000);
+      } else {
+        const errMsg = result.errors ? result.errors.map(e => e.message).join(', ') : 'Unknown error';
+        console.error('Formspree error:', errMsg);
+        btn.textContent = '❌ Failed. Try again.';
+        btn.style.background = '#dc2626';
+        setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; btn.disabled = false; }, 3000);
+      }
+    } catch(err) {
+      console.error('Network error:', err);
+      btn.textContent = '❌ Network Error';
+      btn.style.background = '#dc2626';
+      setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; btn.disabled = false; }, 3000);
+    }
+  }
+</script>
+</body>
+</html>
